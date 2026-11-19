@@ -15,6 +15,7 @@
     "@react-three/postprocessing": "^3.0.4",
     "axios": "^1.12.2",
     "canvas": "^3.2.0",
+    "csv-parser": "^3.2.0",
     "ethers": "^6.15.0",
     "framer-motion": "^12.23.24",
     "lucide-react": "^0.552.0",

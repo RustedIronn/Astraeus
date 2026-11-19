@@ -5,6 +5,62 @@ import {
   CartesianGrid, LabelList, PieChart, Pie, Cell, ScatterChart, Scatter
 } from "recharts";
 
+// -------------------------------------------------------
+// ⭐ K-MEANS (copied exactly from your other file)
+// -------------------------------------------------------
+function kMeans(stars, k = 4, iterations = 10) {
+  if (!stars.length) return [];
+
+  let centroids = Array.from({ length: k }, () => {
+    const s = stars[Math.floor(Math.random() * stars.length)];
+    return { x: s.x, y: s.y, z: s.z };
+  });
+
+  let clusters = new Array(stars.length).fill(0);
+
+  for (let iter = 0; iter < iterations; iter++) {
+    stars.forEach((s, i) => {
+      let best = 0;
+      let bestDist = Infinity;
+
+      centroids.forEach((c, ci) => {
+        const d =
+          (s.x - c.x) ** 2 +
+          (s.y - c.y) ** 2 +
+          (s.z - c.z) ** 2;
+
+        if (d < bestDist) {
+          bestDist = d;
+          best = ci;
+        }
+      });
+
+      clusters[i] = best;
+    });
+
+    const sums = Array.from({ length: k }, () => ({ x: 0, y: 0, z: 0, n: 0 }));
+
+    stars.forEach((s, i) => {
+      const ci = clusters[i];
+      sums[ci].x += s.x;
+      sums[ci].y += s.y;
+      sums[ci].z += s.z;
+      sums[ci].n++;
+    });
+
+    centroids = sums.map((s) =>
+      s.n === 0
+        ? { x: 0, y: 0, z: 0 }
+        : { x: s.x / s.n, y: s.y / s.n, z: s.z / s.n }
+    );
+  }
+
+  return clusters;
+}
+
+// -------------------------------------------------------
+// MAIN COMPONENT
+// -------------------------------------------------------
 export default function StarAnalytics() {
   const [stats, setStats] = useState({});
   const [spectralData, setSpectralData] = useState([]);
@@ -45,6 +101,7 @@ export default function StarAnalytics() {
 
         const avg = (arr) =>
           arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+
         const median = (arr) => {
           const sorted = [...arr].sort((a, b) => a - b);
           const mid = Math.floor(sorted.length / 2);
@@ -70,6 +127,7 @@ export default function StarAnalytics() {
 
         const specCount = {};
         const lumByType = {};
+
         data.forEach((s) => {
           const t = (s.spect || "")[0]?.toUpperCase();
           const lum = parseFloat(s.lum);
@@ -98,6 +156,7 @@ export default function StarAnalytics() {
         const dominant = spectralArr.reduce((a, b) =>
           a.count > b.count ? a : b
         );
+
         const correlation = data
           .filter((s) => s.dist > 0 && s.dist < 10000 && isFinite(s.mag))
           .slice(0, 80)
@@ -112,7 +171,27 @@ export default function StarAnalytics() {
           0
         );
 
+        // -------------------------------------------------------
+        // ⭐ K-MEANS PROCESSING
+        // -------------------------------------------------------
+        const xyz = data.map((s) => ({
+          x: parseFloat(s.x ?? s.X ?? s.xcoord ?? s.xhip ?? s.x0),
+          y: parseFloat(s.y ?? s.Y ?? s.ycoord ?? s.yhip ?? s.y0),
+          z: parseFloat(s.z ?? s.Z ?? s.zcoord ?? s.zhip ?? s.z0),
+        }));
+
+        const clusterIds = kMeans(xyz, 4, 10);
+
+        const clusterCounts = {};
+        clusterIds.forEach((c) => {
+          clusterCounts[c] = (clusterCounts[c] || 0) + 1;
+        });
+
+        // -------------------------------------------------------
+        // COMMIT
+        // -------------------------------------------------------
         setSpectralData(spectralArr);
+
         setStats({
           totalStars: data.length,
           avgMag: avgMag.toFixed(2),
@@ -130,6 +209,9 @@ export default function StarAnalytics() {
           cold,
           correlation,
           diversity: Object.keys(specCount).length,
+
+          // ⭐ ADDED
+          clusters: clusterCounts,
         });
 
         const highlights = [
@@ -139,6 +221,7 @@ export default function StarAnalytics() {
           )} (median ${medMag.toFixed(2)})`,
           `Closest star: ${nearest.proper} (${nearest.dist.toFixed(2)} ly)`,
         ];
+
         setHighlight(highlights[Math.floor(Math.random() * highlights.length)]);
         setLoading(false);
       },
@@ -302,6 +385,41 @@ export default function StarAnalytics() {
     </ChartWrapper>
   );
 
+  // -------------------------------------------------------
+  // ⭐ CLUSTER GRAPH (green → teal)
+  // -------------------------------------------------------
+  const renderClusters = () => {
+    const arr = Object.entries(stats.clusters || {}).map(([cluster, count]) => ({
+      cluster: `Cluster ${cluster}`,
+      count,
+    }));
+
+    return (
+      <ChartWrapper>
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={arr}>
+            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+            <XAxis dataKey="cluster" stroke="#cbd5e1" fontSize={11} />
+            <YAxis stroke="#cbd5e1" fontSize={10} />
+
+            <defs>
+              <linearGradient id="clusterGradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor="#34d399" stopOpacity={0.95} />
+                <stop offset="95%" stopColor="#14b8a6" stopOpacity={0.95} />
+              </linearGradient>
+            </defs>
+
+            <Tooltip />
+            <Bar dataKey="count" fill="url(#clusterGradient)" radius={[6, 6, 0, 0]} />
+          </BarChart>
+        </ResponsiveContainer>
+      </ChartWrapper>
+    );
+  };
+
+  // -------------------------------------------------------
+  // UI
+  // -------------------------------------------------------
   return (
     <div
       className="
@@ -340,7 +458,7 @@ export default function StarAnalytics() {
           {showGraphs ? (
             <>
               <div className="flex justify-center gap-2 flex-wrap mb-4">
-                {["spectral", "correlation", "luminosity"].map((tab) => (
+                {["spectral", "correlation", "luminosity", "clusters"].map((tab) => (
                   <button
                     key={tab}
                     onClick={() => {
@@ -358,7 +476,9 @@ export default function StarAnalytics() {
                       ? "Spectral Distribution"
                       : tab === "correlation"
                       ? "Brightness vs Distance"
-                      : "Luminosity Map"}
+                      : tab === "luminosity"
+                      ? "Luminosity Map"
+                      : "Clusters"}
                   </button>
                 ))}
               </div>
@@ -366,6 +486,7 @@ export default function StarAnalytics() {
               {activeTab === "spectral" && renderSpectralChart()}
               {activeTab === "correlation" && renderCorrelation()}
               {activeTab === "luminosity" && renderLuminosity()}
+              {activeTab === "clusters" && renderClusters()}
             </>
           ) : (
             <div className="text-sm space-y-2 mt-3">

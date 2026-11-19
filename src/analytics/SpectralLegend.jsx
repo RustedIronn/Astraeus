@@ -105,7 +105,7 @@ export default function SpectralLegend() {
       }}
       className="
         w-full h-full flex flex-col items-center justify-start
-        backdrop-blur-[4px] saturate-[150%]
+        backdrop-blur-[4px] saturate-150
         border border-[rgba(180,100,255,0.25)]
         rounded-2xl shadow-[0_0_18px_rgba(160,80,255,0.25)]
         p-4 md:p-6
@@ -117,7 +117,7 @@ export default function SpectralLegend() {
       <h3
         className="
           text-[clamp(1rem,1.2vw,1.3rem)]
-          bg-gradient-to-r from-[#b3e5ff] via-[#e6f7ff] to-[#bfa1ff]
+          bg-linear-to-r from-[#b3e5ff] via-[#e6f7ff] to-[#bfa1ff]
           bg-clip-text text-transparent
           tracking-wide text-center
           drop-shadow-[0_0_6px_rgba(200,200,255,0.3)]

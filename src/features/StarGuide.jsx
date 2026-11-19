@@ -69,7 +69,7 @@ export default function StarGuide({ stars, onSelect, theme, setTheme, selectedSt
         fixed top-[1vh] left-[0.8vw]
         flex flex-col 
         w-[clamp(250px,22vw,260px)] 
-        h-[clamp(300px,40vh,350px)]
+        h-[clamp(345px,40vh,400px)]
         border border-[rgba(140,100,255,0.25)] rounded-2xl
         shadow-[0_0_30px_rgba(0,255,255,0.25)]
         text-gray-100 font-[Nova_Square] text-[clamp(0.8rem,0.9vw,1rem)]
