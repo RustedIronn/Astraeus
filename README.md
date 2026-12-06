@@ -5,6 +5,14 @@ that orbit them. It is built to be beautiful *and* honest: every star sits at it
 the brightness you would actually see from the camera's position, and every number in the interface says where it
 comes from.
 
+**Live:** [astraeus-red.vercel.app](https://astraeus-red.vercel.app)
+
+| Sky view | Sirius dossier |
+|----------|----------------|
+| ![The Sky view with the searchable star catalogue](docs/sky.webp) | ![The dossier for Sirius with catalogue designations and physical measurements](docs/sirius.webp) |
+
+**Built with** React, Three.js (React Three Fiber, custom GPU shaders), Zustand and Vite.
+
 ## Views
 
 | View | What you see |
