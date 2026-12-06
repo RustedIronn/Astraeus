@@ -1,0 +1,92 @@
+.bar {
+  position: absolute;
+  top: var(--edge);
+  left: var(--edge);
+  right: var(--edge);
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none !important;
+}
+.bar > * {
+  pointer-events: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-left: 2px;
+}
+
+.emblem {
+  align-self: center;
+  transition: transform 1.2s var(--ease);
+}
+.brand:hover .emblem {
+  transform: rotate(45deg);
+}
+
+.word {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 0.95rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.tag {
+  font-family: var(--font-name);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--text-faint);
+}
+
+.views {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  padding: 4px;
+  gap: 2px;
+  border-radius: 0;
+}
+
+.view {
+  position: relative;
+  height: 30px;
+  padding: 0 18px;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  border-radius: 0;
+  transition: color var(--t-fast), background var(--t-fast);
+}
+.view:hover:not(:disabled) {
+  color: var(--text);
+}
+.view[aria-pressed="true"] {
+  color: var(--ink-0);
+  background: var(--accent);
+}
+.view:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (max-width: 760px) {
+  .tag {
+    display: none;
+  }
+  .views {
+    position: static;
+    transform: none;
+  }
+  .view {
+    padding: 0 11px;
+  }
+}

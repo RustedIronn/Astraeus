@@ -1,0 +1,72 @@
+/* Astraeus design tokens — taken from a long-exposure photograph of the Milky Way:
+   indigo night, violet haze, a peach-rose core. */
+:root {
+  /* night */
+  --ink-0: #0b0819; /* deep indigo, the sky between the stars */
+  --ink-1: #130e2b;
+  --ink-2: #1c1540;
+  --panel: rgba(19, 14, 43, 0.74);
+  --panel-solid: #161033;
+
+  /* starlight text (a touch of lavender) */
+  --text: #f1e9f2;
+  --text-dim: rgba(241, 233, 242, 0.68);
+  --text-faint: rgba(241, 233, 242, 0.44);
+  --text-ghost: rgba(241, 233, 242, 0.24);
+
+  /* hairlines carry the violet */
+  --line: rgba(185, 166, 232, 0.14);
+  --line-strong: rgba(185, 166, 232, 0.3);
+
+  /* the accent: the galactic core's peach glow */
+  --accent: #f2a98c;
+  --accent-bright: #ffd2bd;
+  --accent-dim: rgba(242, 169, 140, 0.42);
+  --accent-wash: rgba(242, 169, 140, 0.1);
+
+  /* supporting hues from the same photograph */
+  --violet: #8b6fd6;
+  --lavender: #b9a6e8;
+  --rose: #d97a95;
+
+  /* data-only colours */
+  --hz: rgba(126, 196, 168, 0.9);
+  --danger: #ef8a7a;
+
+  /* type */
+  /* Michroma: the wide, geometric voice of the wordmark and big names (Interstellar-era titling).
+     Barlow: a DIN-like engineering sans, the UI. Martian Mono: every number. */
+  --font-display: "Michroma", "Eurostile", "Microgramma", system-ui, sans-serif;
+  --font-name: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
+  --font-sans: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --fs-xs: 0.6875rem; /* 11 */
+  --fs-sm: 0.75rem; /* 12 */
+  --fs-md: 0.8125rem; /* 13 */
+  --fs-lg: 0.9375rem; /* 15 */
+
+  /* geometry */
+  /* hard edges everywhere */
+  --r: 0;
+  --gap: 12px;
+  --rail-w: 300px;
+  --dossier-w: 360px;
+  --bar-h: 44px;
+  --edge: 16px;
+
+  /* motion */
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --t-fast: 140ms;
+  --t-med: 320ms;
+  --t-slow: 620ms;
+
+  color-scheme: dark;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --edge: 10px;
+    --bar-h: 52px;
+  }
+}

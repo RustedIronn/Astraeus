@@ -1,0 +1,237 @@
+.dossier {
+  position: absolute;
+  top: calc(var(--edge) + 50px);
+  right: var(--edge);
+  bottom: calc(var(--bar-h) + var(--edge) * 2);
+  width: var(--dossier-w);
+  display: flex;
+  flex-direction: column;
+  z-index: 5;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 10px 0 18px;
+  min-height: 40px;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  padding: 2px 18px 18px;
+}
+
+.head p {
+  margin: 0;
+}
+.name {
+  margin: 4px 0 2px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.3rem;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.type {
+  font-size: var(--fs-sm);
+  color: var(--accent-bright);
+}
+.typeLabel {
+  font-family: var(--font-sans);
+  color: var(--text-dim);
+}
+.ids {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-family: var(--font-name);
+  font-size: 0.98rem;
+  color: var(--text-dim);
+}
+.ids li {
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0;
+}
+.actions :global(.icon-btn) {
+  margin-left: auto;
+}
+
+.figs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+  margin: 16px 0;
+}
+.fig {
+  min-width: 0;
+}
+.fig dt {
+  margin-bottom: 3px;
+}
+.fig dd {
+  margin: 0;
+  font-size: var(--fs-md);
+  color: var(--text);
+}
+.sub {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+}
+.note {
+  margin-left: 2px;
+  font-size: 9px;
+  color: var(--accent);
+}
+
+.section {
+  display: grid;
+  gap: 14px;
+  margin: 16px 0;
+}
+.section > p {
+  margin: 0;
+}
+
+.scale {
+  display: grid;
+  gap: 5px;
+}
+.scaleHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: var(--fs-sm);
+}
+.track {
+  position: relative;
+  height: 9px;
+  border-bottom: 1px solid var(--line-strong);
+  background: repeating-linear-gradient(
+      90deg,
+      var(--line) 0 1px,
+      transparent 1px 10%
+    )
+    bottom / 100% 5px no-repeat;
+}
+.sun {
+  position: absolute;
+  bottom: -4px;
+  width: 7px;
+  height: 7px;
+  margin-left: -4px;
+  border: 1px solid var(--text-faint);
+  border-radius: 50%;
+  background: var(--ink-1);
+}
+.mark {
+  position: absolute;
+  bottom: -1px;
+  width: 1px;
+  height: 14px;
+  background: var(--accent-bright);
+  box-shadow: 0 0 6px var(--accent);
+}
+.mark::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  border: 3.5px solid transparent;
+  border-top-color: var(--accent-bright);
+}
+.ticks {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+  color: var(--text-ghost);
+}
+.ticks span:nth-child(2) {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.planets {
+  font-size: var(--fs-md);
+  color: var(--text-dim);
+}
+.muted {
+  font-size: var(--fs-sm);
+  color: var(--text-faint);
+}
+
+.foot {
+  margin-top: 18px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--text-ghost);
+}
+.foot p {
+  margin: 0;
+}
+.foot sup {
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .dossier {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: var(--bar-h);
+    width: auto;
+    height: 62vh;
+    z-index: 15;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+  }
+  .name {
+    font-size: 1.7rem;
+  }
+}
+
+/* ---------- field notes ---------- */
+.notes {
+  display: grid;
+  gap: 12px;
+  margin: 4px 0 18px;
+}
+.notes > p {
+  margin: 0;
+}
+.fieldNote {
+  position: relative;
+  padding-left: 14px;
+  border-left: 1px solid var(--accent-dim);
+}
+.noteTitle {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.fieldNote p {
+  margin: 0;
+  font-family: var(--font-name);
+  font-size: 1.02rem;
+  line-height: 1.38;
+  color: var(--text);
+}

@@ -1,0 +1,37 @@
+.app {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 40%, #1d1440 0%, var(--ink-0) 70%);
+}
+
+/* the faint violet/peach air of a long-exposure night sky, over the scene */
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(70% 55% at 12% 18%, rgba(139, 111, 214, 0.1), transparent 70%),
+    radial-gradient(60% 50% at 88% 85%, rgba(236, 154, 152, 0.07), transparent 70%),
+    radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(5, 2, 18, 0.55) 100%);
+}
+
+/* HUD layer: children opt back into pointer events */
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hud > * {
+  pointer-events: auto;
+}
+
+.fatal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  text-align: center;
+  color: var(--text-dim);
+}

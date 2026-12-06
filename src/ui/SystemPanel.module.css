@@ -1,0 +1,153 @@
+.panel header p {
+  margin: 0;
+}
+.name {
+  margin: 4px 0 2px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+.stats {
+  font-size: var(--fs-xs);
+  color: var(--text-dim);
+}
+
+.controls {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+.group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--fs-sm);
+}
+.group > :global(.eyebrow) {
+  width: 44px;
+}
+.group button[role="radio"] {
+  color: var(--text-faint);
+  padding: 2px 0;
+  border-bottom: 1px solid transparent;
+  transition: color var(--t-fast), border-color var(--t-fast);
+}
+.group button[role="radio"]:hover {
+  color: var(--text);
+}
+.group button[aria-checked="true"] {
+  color: var(--accent-bright);
+  border-color: var(--accent);
+}
+.group :global(.icon-btn) {
+  width: 44px;
+  justify-content: start;
+  padding-left: 2px;
+}
+.elapsed {
+  margin-left: auto;
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+}
+
+.hz {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 10px;
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+}
+.hzSwatch {
+  width: 18px;
+  height: 8px;
+  border-top: 1px solid var(--hz);
+  border-bottom: 1px solid var(--hz);
+  background: rgba(126, 196, 168, 0.15);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+.table th {
+  text-align: right;
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  padding: 6px 0 6px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.table th:first-child,
+.table td:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.table td {
+  text-align: right;
+  vertical-align: top;
+  padding: 8px 0 8px 8px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.table td:first-child {
+  white-space: normal;
+}
+.table tbody tr {
+  cursor: pointer;
+  transition: background var(--t-fast);
+}
+.table tbody tr:hover {
+  background: rgba(241, 233, 242, 0.03);
+}
+.table tbody tr[aria-selected="true"] .pname {
+  color: var(--accent-bright);
+}
+.pdot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  border-radius: 50%;
+  vertical-align: 1px;
+}
+.pname {
+  font-family: var(--font-name);
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+.pkind {
+  display: block;
+  padding-left: 14px;
+  font-size: 10.5px;
+  color: var(--text-faint);
+}
+.badge {
+  margin-left: 6px;
+  padding: 0 4px;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--hz);
+  border: 1px solid rgba(126, 196, 168, 0.5);
+  border-radius: 0;
+  vertical-align: 2px;
+}
+
+.none {
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+}
+
+.foot {
+  margin-top: 16px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--text-ghost);
+}
+.foot p {
+  margin: 0 0 4px;
+}

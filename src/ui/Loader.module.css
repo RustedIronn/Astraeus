@@ -1,0 +1,81 @@
+.loader {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(120% 90% at 50% 40%, #1d1440 0%, var(--ink-0) 70%);
+}
+
+.center {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.word {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 4.6vw, 2.8rem);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  padding-left: 0.32em; /* optically balance the tracking */
+  color: var(--text);
+}
+
+.sub {
+  margin: 0 0 18px;
+  font-family: var(--font-name);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--text-dim);
+}
+
+.track {
+  width: min(260px, 60vw);
+  height: 1px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transition: transform 180ms linear;
+}
+
+.status {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  min-height: 38px;
+}
+.line {
+  font-family: var(--font-name);
+  font-style: italic;
+  font-size: 1.02rem;
+  color: var(--text-dim);
+}
+.pct {
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+  letter-spacing: 0.06em;
+}
+.emblem {
+  margin-bottom: 14px;
+  filter: drop-shadow(0 0 12px rgba(242, 169, 140, 0.35));
+}
+
+.err {
+  color: var(--danger);
+}
+
+.credit {
+  position: absolute;
+  bottom: 28px;
+  margin: 0;
+  color: var(--text-ghost);
+}

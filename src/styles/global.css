@@ -1,0 +1,264 @@
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ink-0);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent-dim);
+}
+
+/* ---------- shared primitives ---------- */
+
+/* Panel: a flat, square pane of night — hard edges, one hairline, a peach top rule */
+.panel {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top-color: var(--accent-dim);
+  border-radius: 0;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  letter-spacing: -0.01em;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+.serif {
+  font-family: var(--font-name);
+}
+
+.rule {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+  margin: 0;
+}
+
+/* Text-style button: hairline underline, peach on hover */
+.link-btn {
+  font-size: var(--fs-sm);
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 1px;
+  transition: color var(--t-fast), border-color var(--t-fast);
+}
+.link-btn:hover {
+  color: var(--accent-bright);
+  border-color: var(--accent);
+}
+
+/* Primary action: a solid block of peach, square */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: var(--accent);
+  color: var(--ink-0);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+}
+.btn:hover {
+  background: var(--accent-bright);
+  border-color: var(--accent-bright);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.btn.ghost {
+  background: none;
+  border-color: var(--line-strong);
+  color: var(--text-dim);
+}
+.btn.ghost:hover {
+  color: var(--text);
+  border-color: var(--lavender);
+  background: rgba(185, 166, 232, 0.08);
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 0;
+  color: var(--text-dim);
+  transition: color var(--t-fast), background var(--t-fast);
+}
+.icon-btn:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.scroll {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+/* in-scene labels (positioned by the scene) */
+.scene-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: var(--font-name);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--text-dim);
+  text-shadow: 0 0 6px var(--ink-0), 0 0 2px var(--ink-0);
+  will-change: transform;
+}
+.scene-label.grid {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-style: normal;
+  font-size: 10px;
+  color: var(--text-faint);
+  letter-spacing: 0.06em;
+}
+.scene-label.region {
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: rgba(241, 233, 242, 0.75);
+}
+.scene-label.selected {
+  color: var(--accent-bright);
+}
+.scene-label.sun {
+  color: var(--text);
+}
+.scene-label.here {
+  color: var(--accent-bright);
+  font-size: 14px;
+}
+.scene-label.sun::before {
+  content: "☉ ";
+  font-style: normal;
+}
+
+.scene-label.planet {
+  position: static;
+  font-size: 12px;
+}
+
+/* selection reticle + hover ring (positioned by SceneLabels) */
+.reticle,
+.hover-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.reticle::before {
+  content: "";
+  position: absolute;
+  left: -13px;
+  top: -13px;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(242, 169, 140, 0.25);
+}
+.reticle::after {
+  /* four tick marks */
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: -20px;
+  width: 40px;
+  height: 40px;
+  background:
+    linear-gradient(var(--accent), var(--accent)) 50% 0 / 1px 6px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) 50% 100% / 1px 6px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) 0 50% / 6px 1px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) 100% 50% / 6px 1px no-repeat;
+  animation: reticle-in 420ms var(--ease);
+}
+@keyframes reticle-in {
+  from {
+    transform: scale(1.6) rotate(45deg);
+    opacity: 0;
+  }
+}
+.hover-ring::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--text-faint);
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+  }
+}

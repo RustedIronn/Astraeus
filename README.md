@@ -1,170 +1,76 @@
-# 🌌 Astraeus — Interactive Stellar Visualization System
+# Astraeus — a stellar atlas
 
-**Astraeus** is an interactive 3D web application for exploring the cosmos.  
-It visualizes real astronomical data from the HYG star catalog using **Three.js**, **React Three Fiber**, and **Framer Motion**.  
-Each star is rendered in real-time based on its spectral type, magnitude, and distance — creating a scientifically grounded yet cinematic experience.
+Astraeus is an interactive 3D atlas of **109,401 real stars**, the sky they make from Earth, and the planets
+that orbit them. It is built to be beautiful *and* honest: every star sits at its catalogued position, is drawn at
+the brightness you would actually see from the camera's position, and every number in the interface says where it
+comes from.
 
----
+## Views
 
-## ✨ Overview
+| View | What you see |
+|------|--------------|
+| **Galaxy** | The solar neighbourhood in 3D, out to a few kiloparsecs. Click a star (or search) and the camera flies to it. A 300,000-star Gaia DR3 sample gives the field depth. Pull back (or press **Milky Way**) and a model of the whole Galaxy fades in. |
+| **Sky** | The same stars projected onto the celestial sphere as seen from the Sun, with all 88 constellation figures. The transition between the two views is a continuous morph. Scroll changes the field of view. |
+| **System** | The selected star at its computed size, its conservative habitable zone, and its confirmed planets on Keplerian orbits from the NASA Exoplanet Archive. The Sun gets the real eight planets. Readable or true scale. |
 
-Astraeus bridges the gap between **data analysis** and **astronomical visualization**.  
-Users can explore star clusters, view constellation structures, analyze spectral data, and learn contextual facts about individual stars — all within a smooth, dynamic 3D interface.
+Around the views:
 
----
+- **Catalogue** — search by proper name, Bayer (`alpha Lyr`), Flamsteed, Gliese, HIP or HD number; sort by brightness, distance, name, constellation or spectral class. Shortcut: <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd>.
+- **Dossier** — designations, distance (pc and ly), when the light you see left the star, magnitudes, B–V colour, temperature, luminosity, radius, RA/Dec and galactic coordinates, comparisons with the Sun, and known planets.
+- **Observatory** — an interactive **Hertzsprung–Russell diagram** of ~100k stars (click a point to select it), catalogue **statistics**, and a daily **space brief**.
+- **Instrument bar** — pointing RA/Dec, distance from the Sun, a live scale bar, layer toggles (constellations, names, Gaia, equatorial grid, galactic frame) and exposure.
 
-## 🧠 Core Features
+Keys: <kbd>1</kbd> Galaxy · <kbd>2</kbd> Sky · <kbd>3</kbd> System · <kbd>Esc</kbd> close / deselect.
 
-### 🪐 Real-Time 3D Starfield
-- Built with **React Three Fiber** and **custom GPU shaders** for realistic twinkling and colour gradation.  
-- Each star’s brightness and hue correspond to its **spectral classification (OBAFGKMLTY)**.  
-- Click any star to bring up detailed metadata and fun contextual facts.
+## The science, briefly
 
-### 🌟 Star Analytics (Research Module)
-The **StarAnalytics** component performs statistical and visual analysis on the HYG dataset, powering quantitative exploration:
-- Calculates **average**, **median**, and **distribution** values for magnitude, luminosity, and distance.  
-- Identifies **brightest**, **nearest**, and **most luminous** stars dynamically.  
-- Generates a **spectral type distribution chart** using *Recharts*, with live tooltips and percentage labels.  
-- Provides concise **fact summaries** and **dataset insights** (dominant spectral class, stellar density, temperature ranges).  
-- Designed as a research-focused submodule in the Astraeus system.
+- **Units.** Positions and distances are stored in parsecs (HYG's native unit) and displayed as both pc and ly.
+- **Brightness.** Each star's apparent magnitude is recomputed per frame from its absolute magnitude and its distance to the camera, `m = M + 5 (log₁₀ d − 1)`; point size and opacity follow from flux. "Exposure" sets the reference magnitude (auto by default).
+- **Temperature** from B–V colour (Ballesteros 2012); **radius** from Stefan–Boltzmann, `R = √L · (T☉/T)²`.
+- **Milky Way model.** Catalogues only reach a few kpc, so the zoomed-out galaxy is a labelled *model*: spiral arms as kinked log-spirals after Reid et al. (2019), a ~5 kpc bar at 27° (Wegg et al. 2015), an exponential disk (scale length 2.6 kpc), Sun at R₀ = 8.15 kpc. It also produces the Milky Way band in Sky view.
+- **Colour.** Stars are tinted by temperature (blackbody colour). Natural colours are subtle, so the default *Enhanced* mode doubles their saturation; *Natural* is one click away in Layers.
+- **Habitable zone** from Kasting-style flux limits, `√(L/1.1)` to `√(L/0.53)` AU.
+- **Planets.** Missing radii are estimated from mass (Chen & Kipping 2017); missing semi-major axes from period via Kepler's third law (both marked `*`). Orbits are drawn face-on with an arbitrary phase — the archive does not give us orientation.
 
-### 🧭 Constellation Viewer
-- Highlights constellations dynamically when a star is selected.  
-- Uses coordinate-linked data from a JSON mapping (`constellationLines.json`).  
-- Provides structural context within the galactic dataset.
+## Data
 
-### 📚 Star Guide Panel
-- A searchable, scrollable list of all parsed stars.  
-- Displays name, constellation, and classification in an elegant glassmorphic sidebar.  
-- Integrated theme toggle for day/night switching.
+Generated by scripts in `scripts/` into `public/data/` (committed, so the app needs no build-time network):
 
-### 🌠 Star Info Card
-- Expands with animation (Framer Motion) when a star is selected.  
-- Displays detailed data (name, magnitude, distance, spectral type, and a dynamically generated fun fact).  
+| File | Source | Script |
+|------|--------|--------|
+| `hyg.bin`, `hyg-meta.json` (4.5 MB) | [HYG v4.2](https://github.com/astronexus/HYG-Database) (`data-raw/hyg_v42.csv`) | `npm run data:catalog` |
+| `gaia.bin` (2.4 MB) | [Gaia DR3](https://www.cosmos.esa.int/web/gaia/dr3), random sample, parallax/error > 10, within 4 kpc | `npm run data:gaia` |
+| `exoplanets.json` (0.3 MB) | [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/), `pscomppars` | `npm run data:exoplanets` |
+| `src/data/constellationLines.json` | [Stellarium](https://github.com/Stellarium/stellarium) “modern” sky culture (CC BY-SA 4.0) | `npm run data:constellations` |
 
-### 🌅 SpaceBrief
-- Pulls Space Articles from SpaceFlight and ESA to add user engagement.
-
-### 🎨 Spectral Legend
-- Displays the colour-temperature mapping for all spectral types for quick scientific reference.
-
-### 🎬 Cinematic Intro
-- Animated introduction using Framer Motion for smooth onboarding transitions and ambience.
-
----
-
-## 🧩 Project Architecture
+## Development
 
 ```bash
-src/
-├── analytics/
-│ ├── SpectralLegend.jsx # Colour-temperature legend for spectral types
-│ └── StarAnalytics.jsx # Statistical + visual data analysis module
-├── core/
-│ ├── AppLayout.jsx # Root layout, orchestrates all modules
-│ ├── FlyToStar.jsx # Camera transition system for star focus
-│ ├── StarCanvas.jsx # Three.js canvas wrapper
-│ └── useStars.jsx # Core star data loader & mapping logic
-├── features/
-│ ├── BackgroundMilkyway.jsx # (Planned) Background Milky Way panorama
-│ ├── CinematicIntro.jsx # Animated intro & onboarding
-│ ├── ClickHandler.jsx # Handles click/raycast events
-│ ├── ConstellationViewer.jsx # Draws constellation line connections
-│ ├── StarField.jsx # Main GPU-rendered 3D starfield
-│ ├── StarGuide.jsx # Sidebar UI for browsing/searching stars
-│ └── SpaceBrief.jsx # Daily space news generator
-├── ui/
-│ ├── LoadingOverlay.jsx # Animated loading spinner + intro fade
-│ └── StarInfoCard.jsx # Displays detailed star info + facts
-├── App.css # Global styles
-├── App.jsx # Entry point linking layout + routes
-├── constellationLines.json # Constellation mapping data (HIP IDs)
-├── ErrorBoundary.jsx # Fallback component for runtime errors
-├── index.css # Base style resets
-└── main.jsx # Application bootstrap
-```
-
----
-
-## 🧮 Data Source
-
-**HYG Star Database v4.2**  
-The dataset includes:
-- Hipparcos, Yale, and Gliese cross-referenced star data  
-- 119,000+ stars  
-- Parameters: magnitude, distance, luminosity, spectral type, and coordinates (x, y, z)
-
-CSV parsing handled via [`papaparse`](https://www.papaparse.com/).
-
----
-
-## 🧰 Tech Stack
-
-| Category | Technology |
-|-----------|-------------|
-| Framework | **React (Vite)** |
-| 3D Engine | **Three.js + React Three Fiber** |
-| Animation | **Framer Motion** |
-| Charts | **Recharts** |
-| Data Parsing | **PapaParse** |
-| UI Styling | **Inline Glassmorphism + Custom Fonts (Iceland, Nova Square, Playwrite US Modern)** |
-| Deployment | **Vercel** |
-
----
-
-## 🎨 Styling & Configuration
-
-Astraeus uses **TailwindCSS** for responsive layout, utility-first styling, and adaptive scaling across resolutions.  
-Custom animations, scrollbars, and gradients are handled through Tailwind’s extended configuration.
-
-### 🧩 Tailwind Setup
-
-```bash
-# Install TailwindCSS
-npm install -D tailwindcss postcss autoprefixer
-
-# Initialize config files
-npx tailwindcss init -p
-```
-
----
-
-## 🚀 Installation & Setup
-
-```bash
-# Clone the repository
-git clone https://github.com/RustedIronn/astraeus.git
-cd astraeus
-
-# Install dependencies
 npm install
-
-# Start development server
-npm run dev
-
-# Build for production
+npm run dev      # http://localhost:5173
 npm run build
+npm run lint
 ```
 
----
+The space brief uses the Vercel functions in `api/` in production and falls back to the Spaceflight News API
+directly (and then to a static image) elsewhere.
 
-## 🪞 Credits
+### Structure
 
-Astraeus uses verified astronomical data and open frameworks:
+```
+src/
+  state/store.js        zustand store: data, selection, view, overlays, telemetry
+  data/                 catalogue loading, astronomy maths, system model, constellations
+  scene/                R3F scene: star shader, constellation + grid lines, camera rig, picking, labels, system view
+  ui/                   top bar, catalogue rail, dossier, system panel, instrument bar, observatory
+  styles/               design tokens + global primitives (CSS modules elsewhere)
+scripts/                data pipeline (scripts/legacy holds the original Gaia scripts)
+```
 
-Data & Science
+## Credits
 
-- [HYG Star Database v4.2](https://github.com/astronexus/HYG-Database) — compiled by **David Nash**  
-- [NASA / ESA](https://www.nasa.gov/) — imagery and temperature color calibration  
-- [Harvard–Smithsonian Center for Astrophysics (CfA)](https://www.cfa.harvard.edu/) — spectral classification & luminosity data
+Star data: HYG Database by David Nash (CC BY-SA 4.0). This work has made use of data from the European Space
+Agency mission Gaia, processed by the Gaia DPAC. Exoplanet data: NASA Exoplanet Archive, operated by Caltech under
+contract with NASA. Constellation figures: Stellarium contributors (CC BY-SA 4.0). Space news: Spaceflight News API.
 
-Frameworks & Libraries
-
-- [Three.js](https://threejs.org/)
-- [React Three Fiber](https://github.com/pmndrs/react-three-fiber)
-- [Framer Motion](https://www.framer.com/motion/)
-- [Recharts](https://recharts.org/)
-- [TailwindCSS](https://tailwindcss.com/)
-
-Built and maintained by me
-GitHub: @RustedIronn
+Built and maintained by [@RustedIronn](https://github.com/RustedIronn).

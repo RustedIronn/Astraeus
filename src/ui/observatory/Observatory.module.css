@@ -1,0 +1,353 @@
+.drawer {
+  position: absolute;
+  left: var(--edge);
+  right: var(--edge);
+  bottom: calc(var(--bar-h) + var(--edge) + 8px);
+  height: min(56vh, 520px);
+  display: flex;
+  flex-direction: column;
+  z-index: 25;
+  background-color: rgba(8, 11, 21, 0.93);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 8px 10px 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+.title {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  padding-bottom: 8px;
+}
+.tabs {
+  display: flex;
+  gap: 20px;
+  margin-right: auto;
+}
+.tabs button {
+  height: 36px;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  border-bottom: 1px solid transparent;
+  margin-bottom: -1px;
+  transition: color var(--t-fast), border-color var(--t-fast);
+}
+.tabs button:hover {
+  color: var(--text);
+}
+.tabs button[aria-selected="true"] {
+  color: var(--accent-bright);
+  border-color: var(--accent);
+}
+.head > :global(.icon-btn) {
+  margin-bottom: 6px;
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  padding: 16px 20px 20px;
+}
+
+.muted {
+  color: var(--text-faint);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- HR diagram ---------- */
+.hrWrap {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 24px;
+  height: 100%;
+}
+.hr {
+  position: relative;
+  min-height: 300px;
+  height: 100%;
+}
+.hr canvas {
+  position: absolute;
+  inset: 0;
+}
+.hrAxes {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: 9.5px;
+}
+.hrAxes line {
+  stroke: var(--text-faint);
+  stroke-width: 1;
+}
+.hrAxes text {
+  fill: var(--text-faint);
+}
+.frame {
+  fill: none;
+  stroke: var(--line-strong);
+}
+.axisTitle {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  fill: var(--text-faint) !important;
+}
+.region {
+  font-family: var(--font-name);
+  font-style: italic;
+  font-size: 15px;
+  fill: rgba(241, 233, 242, 0.85) !important;
+  paint-order: stroke;
+  stroke: var(--ink-0);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.hrAxes circle.halo {
+  stroke: var(--ink-0) !important;
+  stroke-width: 4px;
+  opacity: 0.9;
+}
+.sunMark circle {
+  fill: none;
+  stroke: var(--text);
+}
+.sunMark text {
+  font-family: var(--font-name);
+  font-style: italic;
+  font-size: 14px;
+  fill: var(--text) !important;
+  paint-order: stroke;
+  stroke: var(--ink-0);
+  stroke-width: 4px;
+}
+.hoverMark circle {
+  fill: none;
+  stroke: var(--text-dim);
+}
+.hoverMark text {
+  font-family: var(--font-name);
+  font-size: 13px;
+  fill: var(--text) !important;
+  paint-order: stroke;
+  stroke: var(--ink-0);
+  stroke-width: 3px;
+}
+.selMark circle {
+  fill: none;
+  stroke: var(--accent-bright);
+  stroke-width: 1.5px;
+}
+.selMark line {
+  stroke: var(--accent-bright) !important;
+}
+.hrNote {
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+}
+.hrNote p {
+  margin: 0 0 10px;
+}
+
+/* ---------- statistics ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 32px;
+}
+.kpis {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.kpis dd {
+  margin: 4px 0 0;
+  font-size: 1.15rem;
+  color: var(--text);
+}
+.chart p {
+  margin: 0 0 10px;
+}
+.caption {
+  margin-top: 10px !important;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--text-faint);
+}
+.bars {
+  display: grid;
+  gap: 6px;
+}
+.barRow {
+  display: grid;
+  grid-template-columns: 16px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+.barKey {
+  color: var(--text-dim);
+}
+.barTrack {
+  height: 8px;
+  background: rgba(241, 233, 242, 0.04);
+}
+.barFill {
+  display: block;
+  height: 100%;
+}
+.barVal {
+  text-align: right;
+  color: var(--text-faint);
+}
+.hist {
+  width: 100%;
+  height: 120px;
+}
+.hist rect {
+  fill: var(--accent-dim);
+}
+.hist line {
+  stroke: var(--line-strong);
+  vector-effect: non-scaling-stroke;
+}
+.histAxis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-faint);
+}
+.ranks {
+  display: grid;
+  gap: 18px;
+}
+.rank p {
+  margin: 0 0 6px;
+}
+.rank ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rank button {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 3px 0;
+  font-size: 11px;
+  color: var(--text-faint);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.rank button:hover .rankName {
+  color: var(--accent-bright);
+}
+.rankName {
+  font-family: var(--font-name);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: color var(--t-fast);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- space brief ---------- */
+.brief {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  max-width: 1100px;
+}
+.briefImg {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+.briefText p {
+  margin: 0;
+}
+.briefTitle {
+  margin: 8px 0 12px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+.briefSummary {
+  margin-bottom: 18px !important;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+@media (max-width: 1100px) {
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hrWrap {
+    grid-template-columns: 1fr;
+  }
+  .hrNote {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .drawer {
+    left: 0;
+    right: 0;
+    bottom: var(--bar-h);
+    height: 70vh;
+    border-left: 0;
+    border-right: 0;
+  }
+  .head {
+    gap: 12px;
+    padding-left: 14px;
+  }
+  .title {
+    display: none;
+  }
+  .tabs {
+    gap: 14px;
+  }
+  .content {
+    padding: 12px 14px 16px;
+  }
+  .stats {
+    grid-template-columns: 1fr;
+  }
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .brief {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .briefTitle {
+    font-size: 1.35rem;
+  }
+}
